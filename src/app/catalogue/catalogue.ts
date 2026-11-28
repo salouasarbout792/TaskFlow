@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { ProductCard, Produit } from '../product-card/product-card';
+import { PanierService } from '../services/panier';
 
 @Component({
   selector: 'app-catalogue',
   standalone: true,
   imports: [ProductCard],
+  providers: [PanierService],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.css',
 })
@@ -16,9 +18,5 @@ export class Catalogue {
     { id: 4, nom: 'Tapis de souris', prix: 49 },
   ]);
 
-  panier = signal<Produit[]>([]);
-
-  ajouter(produit: Produit) {
-    this.panier.update((liste) => [...liste, produit]);
-  }
+  constructor(public panier: PanierService) {}
 }

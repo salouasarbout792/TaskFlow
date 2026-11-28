@@ -1,13 +1,12 @@
 <header class="resume">
   <h2>Catalogue</h2>
-  <p>Panier : {{ panier().length }} produit(s)</p>
+  <p>Panier : {{ panier.nombre() }} produit(s)</p>
+  <p>Total : {{ panier.total() }} Dh</p>
+  <button type="button" (click)="panier.vider()">Vider le panier</button>
 </header>
 
 <section class="grille">
   @for (p of produits(); track p.id) {
-    <app-produit-card
-      [produit]="p"
-      (ajoute)="ajouter($event)"
-    />
+    <app-produit-card [produit]="p" />
   }
 </section>
